@@ -34,7 +34,6 @@ Visitors read on desktop between other tabs, and on phones from LinkedIn. Deploy
 
 ## Brand Commitments
 
-- Reference the user likes: https://www.worksruthi.com/ (craft bar, not a world to copy).
 - The user wants the redesign to stop looking cluttered, outdated and AI-generated.
 
 ## Evidence on Hand
