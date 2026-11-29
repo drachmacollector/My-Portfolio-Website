@@ -148,14 +148,6 @@ const Hero = ({ ready }: { ready: boolean }) => {
         </div>
       </div>
 
-      {/* Edge labels */}
-      <p className="h-ui label absolute right-8 top-1/2 z-[4] hidden origin-right -translate-y-1/2 rotate-90 text-bone/50 lg:block">
-        Hover to reveal
-      </p>
-      <p className="h-ui label absolute bottom-10 right-[18px] z-[4] hidden origin-bottom-right -rotate-90 translate-x-full text-bone/50 xl:block">
-        Mumbai · Nagpur · India
-      </p>
-
       {/* Role + action */}
       <div className="h-ui absolute left-5 right-5 top-[17%] z-[4] max-w-[340px] md:left-auto md:right-12 md:top-[34%] lg:right-20">
         <p className="text-[0.95rem] leading-relaxed text-bone/80">

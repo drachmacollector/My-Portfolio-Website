@@ -138,12 +138,12 @@ const Experience = () => {
 
             <div>
               <div className="ex-logo flex flex-wrap items-center justify-between gap-6">
-                <span className="block aspect-[2.4/1] h-[5.5rem] overflow-hidden rounded-xl md:h-28">
+                <span className="block aspect-[2.4/1] h-[6rem] overflow-hidden rounded-xl md:h-[7.5rem]">
                   <img src="/img/kpmg.webp" alt="KPMG" width={726} height={726} className="h-full w-full object-cover" />
                 </span>
                 <span className="tabular text-[0.95rem] text-bone/60">{KPMG.meta.find((m) => m.k === "When")?.v}</span>
               </div>
-              <h3 id="ex-kpmg" className="display mt-8 w-fit text-[clamp(2.2rem,4.4vw,3.8rem)] leading-[0.95]">
+              <h3 id="ex-kpmg" className="display mt-8 w-fit text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[0.95]">
                 {KPMG.role}
               </h3>
               <dl className="mt-6 grid gap-x-8 border-t border-bone/15 sm:grid-cols-2">
@@ -164,8 +164,8 @@ const Experience = () => {
                     <span className="fraktur pt-1 text-[1.2rem] text-blood-hi">{pad(ch.n)}</span>
                     <div>
                       <h4 className="flex w-fit flex-wrap items-baseline gap-x-3">
-                        <span className="display text-[clamp(1.6rem,2.6vw,2.2rem)]">{ch.title}</span>
-                        <De className="text-[clamp(1.4rem,2.2vw,1.9rem)] text-blood">
+                        <span className="display text-[clamp(1rem,2vw,1.75rem)]">{ch.title}</span>
+                        <De className="text-[clamp(1rem,2vw,1.5rem)] text-blood">
                           {ch.word}
                         </De>
                       </h4>
@@ -196,7 +196,7 @@ const Experience = () => {
           </div>
 
           {/* 03 · Scholarship pipeline */}
-          <div className="ex-pipe mt-20 border-t border-bone/10 pt-12">
+          <div className="ex-pipe mt-10 border-t border-bone/10 pt-12">
             <div className="grid grid-cols-[2.4rem_1fr] gap-x-4">
               <span className="fraktur pt-1 text-[1.2rem] text-blood-hi">03</span>
               <div>
@@ -206,7 +206,7 @@ const Experience = () => {
                     {DE.pipeline}
                   </De>
                 </h4>
-                <p className="mt-3 max-w-[120ch] text-[0.98rem] leading-relaxed text-bone/75">
+                <p className="mt-3 max-w-[80ch] text-[0.98rem] leading-relaxed text-bone/75">
                   {KPMG.pipelineIntro}
                 </p>
               </div>
@@ -233,7 +233,7 @@ const Experience = () => {
                     >
                       <span className="fraktur text-[0.95rem] leading-none">{i + 1}</span>
                     </span>
-                    <h5 className="display text-[1.3rem] leading-tight text-bone/50 transition-colors duration-500 group-[.is-on]:text-bone">
+                    <h5 className="font-body text-[1.1rem] font-semibold leading-tight text-bone/50 transition-colors duration-500 group-[.is-on]:text-bone">
                       {s.t}
                     </h5>
                     <p className="mt-3 text-[0.8rem] text-blood-hi">{s.tools}</p>
@@ -300,7 +300,11 @@ const Experience = () => {
                       className="h-12 w-12 shrink-0 object-contain md:h-14 md:w-14"
                     />
                   )}
-                  <span className="display text-[clamp(1.6rem,2.6vw,2.2rem)] transition-colors duration-300 group-hover:text-blood-hi">
+                  <span
+                    className={`display text-[clamp(1.6rem,2.6vw,2.2rem)] transition-colors duration-300 group-hover:text-blood-hi${
+                      e.org === "The Consistent Academy" || e.org === "SneakyPandas" ? " cursor-target" : ""
+                    }`}
+                  >
                     {e.org}
                   </span>
                 </span>

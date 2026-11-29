@@ -20,6 +20,7 @@ const CURSOR_TARGETS = [
   "button",
   "summary",
   "a.rounded-full",
+  ".cursor-target",
   '[lang="de"][data-cursor-label]',
 ].join(", ");
 
