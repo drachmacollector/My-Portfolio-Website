@@ -37,14 +37,6 @@ const About = () => {
             scrollTrigger: { trigger: ".ab-statement", start: "top 78%", end: "bottom 45%", scrub: true },
           },
         );
-        gsap.from(".ab-fact", {
-          y: 30,
-          opacity: 0,
-          stagger: 0.1,
-          duration: 1.2,
-          ease: "expo.out",
-          scrollTrigger: { trigger: ".ab-facts", start: "top 85%" },
-        });
       });
       return () => mm.revert();
     },

@@ -87,8 +87,8 @@ const Work = () => {
 
         // Screens lean with scroll speed.
         const screens = gsap.utils.toArray<HTMLElement>(".wk-screen");
-        gsap.set(screens, { rotateX: 0, transformPerspective: 1400 });
-        const setters = screens.map((el) => gsap.quickTo(el, "rotateX", { duration: 0.6, ease: "power3.out" }));
+        gsap.set(screens, { rotationX: 0, transformPerspective: 1400 });
+        const setters = screens.map((el) => gsap.quickTo(el, "rotationX", { duration: 0.6, ease: "power3.out" }));
         const st = ScrollTrigger.create({
           trigger: root.current,
           start: "top bottom",

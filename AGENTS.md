@@ -22,7 +22,7 @@ Run `npm run build` and `npm run lint` before committing.
 
 ## Stack
 
-React 18, TypeScript 5, Vite 5 (SWC), Tailwind 3 (+ tailwindcss-animate), GSAP 3 + ScrollTrigger + `@gsap/react`, Lenis, Radix (Dialog, Tooltip), lucide-react. Netlify Functions for Spotify and Duolingo. (`framer-motion` is still in `package.json` but unused in `src/`.)
+React 18, TypeScript 5, Vite 5 (SWC), Tailwind 3 (+ tailwindcss-animate), GSAP 3 + ScrollTrigger + `@gsap/react`, Lenis, Radix (Dialog, Tooltip), lucide-react. Netlify Functions for Last.fm (now playing) and Duolingo. (`framer-motion` is still in `package.json` but unused in `src/`.)
 
 ## Layout
 
@@ -39,7 +39,7 @@ src/
 ├── lib/utils.ts               # cn() = clsx + tailwind-merge
 ├── animations/smooth-scroll.ts# Lenis init, bridged to the GSAP ticker; skipped on touch devices
 └── styles/index.css           # All CSS (Tailwind layers + named classes)
-netlify/functions/             # spotify.ts, duolingo.ts
+netlify/functions/             # lastfm.ts, duolingo.ts
 public/
 ├── fonts/                     # Aostala (display), General (body), Grenze Gotisch (German blackletter)
 ├── img/                       # .webp images, each with a .webp.json provenance sidecar
@@ -65,7 +65,7 @@ KPMG work is presented as a case study only. Never add client data, internal scr
 ## Netlify
 
 - `netlify.toml`: build `npm run build`, publish `dist`, functions in `netlify/functions`, dev port 8080.
-- `spotify.ts` needs `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`.
+- `lastfm.ts` needs `LASTFM_API_KEY` and `LASTFM_USER`.
 
 ## Don't commit
 

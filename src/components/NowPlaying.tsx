@@ -31,7 +31,7 @@ const NowPlaying = () => {
       const c = new AbortController();
       ctrl = c;
       try {
-        const res = await fetch("/.netlify/functions/spotify", { signal: c.signal });
+        const res = await fetch("/.netlify/functions/lastfm", { signal: c.signal });
         if (!res.ok) throw new Error(String(res.status));
         const json = await res.json();
         if (alive && json?.title) {
@@ -94,11 +94,18 @@ const NowPlaying = () => {
         <ArrowUpRight className="h-5 w-5 shrink-0 text-bone/50 transition-colors duration-300 group-hover:text-bone" />
       </span>
       <span className="flex min-w-0 items-end gap-5">
-        <img
-          src={data.albumImageUrl}
-          alt=""
-          className={`h-20 w-20 shrink-0 rounded-full object-cover ${data.isPlaying ? "animate-[spin_9s_linear_infinite]" : ""} motion-reduce:animate-none`}
-        />
+        {data.albumImageUrl ? (
+          <img
+            src={data.albumImageUrl}
+            alt=""
+            className={`h-20 w-20 shrink-0 animate-[spin_9s_linear_infinite] rounded-full object-cover ${data.isPlaying ? "" : "opacity-80"} motion-reduce:animate-none`}
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="h-20 w-20 shrink-0 animate-[spin_9s_linear_infinite] rounded-full border border-bone/20 bg-[radial-gradient(circle,#0a0a0a_18%,#1c1c1c_20%,#111_60%)] motion-reduce:animate-none"
+          />
+        )}
         <span className="min-w-0">
           <span className="display block truncate text-[clamp(1.5rem,2.6vw,2.2rem)] transition-colors duration-300 group-hover:text-blood-hi">
             {data.title}
