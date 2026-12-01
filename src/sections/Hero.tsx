@@ -1,9 +1,8 @@
 import { useRef } from "react";
 import Tape from "@/components/Tape";
-import { TAPE_A, TAPE_B } from "@/constants/content";
+import { CONTACT, TAPE_A, TAPE_B } from "@/constants/content";
 import { gsap, useGSAP, ANY_MOTION, ScrollTrigger, hushRail } from "@/lib/gsap";
-import { scrollToId } from "@/components/Chrome";
-import { ArrowDown, ArrowUpRight } from "@/components/Icons";
+import { ArrowUpRight, GithubLogo, LinkedInLogo } from "@/components/Icons";
 
 const Hero = ({ ready }: { ready: boolean }) => {
   const root = useRef<HTMLElement>(null);
@@ -156,13 +155,24 @@ const Hero = ({ ready }: { ready: boolean }) => {
           two-person web studio. Off the keyboard, <span className="text-bone">Model UN and debate</span>.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <button
-            onClick={() => scrollToId("experience")}
-            className="group inline-flex items-center gap-3 rounded-full bg-blood px-5 py-3 text-[0.9rem] text-bone transition-colors duration-300 hover:bg-blood-deep"
+          <a
+            href={CONTACT.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-bone/20 bg-ink text-bone transition-colors duration-300 hover:border-blood hover:bg-blood"
           >
-            See my work
-            <ArrowDown className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-y-0.5" />
-          </button>
+            <GithubLogo className="h-[18px] w-[18px]" />
+          </a>
+          <a
+            href={CONTACT.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-bone/20 bg-ink text-bone transition-colors duration-300 hover:border-blood hover:bg-blood"
+          >
+            <LinkedInLogo className="h-[18px] w-[18px]" />
+          </a>
           <a
             href="https://sneakypandas.vercel.app/"
             target="_blank"
