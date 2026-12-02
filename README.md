@@ -28,7 +28,7 @@ A single scrolling page, told in chapters:
 | **Renders** | Blender 3D art and animation |
 | **Contact** | The easiest way to reach me |
 
-Little personal touches live around the edges: a Last.fm now-playing widget, a Duolingo streak, Monkeytype stats and a Blender gallery. The look is dark and cinematic, with blackletter German as an accent and a single splash of red.
+Little personal touches live around the edges: a Spotify "on repeat" widget (a song from my playlist, reshuffled every ~4.5 hours), a Duolingo streak, Monkeytype stats and a Blender gallery. The look is dark and cinematic, with blackletter German as an accent and a single splash of red.
 
 ## Run it yourself
 
@@ -47,12 +47,7 @@ npm run lint      # check the code
 
 To try the Netlify functions locally, use `netlify dev` instead.
 
-The now-playing widget needs two environment variables (set them in Netlify, or in a local `.env` file, which is gitignored):
-
-```
-LASTFM_API_KEY=...
-LASTFM_USER=...
-```
+The Spotify widget needs no API key: it reads my public playlist and Spotify's keyless oEmbed. To change the playlist, edit `PLAYLIST_ID` in `netlify/functions/spotify.ts`.
 
 ## Built with
 
@@ -65,7 +60,7 @@ src/sections/          one file per chapter, in page order
 src/components/        shared pieces (nav, cursor, widgets)
 src/constants/content.ts   every word of copy and all the data
 public/                fonts, images, project screens, renders, resume
-netlify/functions/     Last.fm and Duolingo endpoints
+netlify/functions/     Spotify playlist and Duolingo endpoints
 ```
 
 Want to change some text? It's all in [`content.ts`](src/constants/content.ts). The visual rules (colours, type, components) are in [DESIGN.md](DESIGN.md), and contributor conventions are in [AGENTS.md](AGENTS.md).

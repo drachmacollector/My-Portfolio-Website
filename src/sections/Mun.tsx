@@ -139,10 +139,10 @@ const Mun = () => {
               {DE.mun}
             </De>
           </h2>
-          <p className="max-w-[40ch] text-[1rem] leading-relaxed text-paper-ink/75">{MUN.intro}</p>
+          <p className="max-w-[80ch] text-[1rem] leading-relaxed text-paper-ink/75">{MUN.intro}</p>
         </div>
 
-        <div className="mn-body mt-12 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="mn-body mt-8 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="grid gap-8">
             <AwardList title="From the chair" rows={MUN.chair} />
             <AwardList title="On the floor" rows={MUN.floor} />

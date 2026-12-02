@@ -120,7 +120,7 @@ const Work = () => {
     <section id="work" ref={root} className="relative bg-ink pt-[clamp(88px,14vh,160px)]" aria-label="Selected work">
       <div className="shell wk-head flex flex-wrap items-end justify-between gap-6">
         <h2 className="display text-[clamp(3.4rem,9vw,8.5rem)] leading-[0.85]">
-          Selected
+          My
           <br />
           <span className="text-blood">work</span>
           <De className="ml-[0.25em] text-[0.42em] text-blood">

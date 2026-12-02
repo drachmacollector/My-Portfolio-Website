@@ -9,74 +9,42 @@ const Brand = () => (
 );
 
 interface SpotifyData {
-  isPlaying: boolean;
   title: string;
   artist: string;
   albumImageUrl: string;
   songUrl: string;
 }
 
-/** Polls the Netlify function once a minute while the tab is visible. */
+/** Fetches the current pick from my playlist (rotates every ~4.5h server-side). */
 const NowPlaying = () => {
   const [data, setData] = useState<SpotifyData | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "error">("loading");
 
   useEffect(() => {
-    let alive = true;
-    let ctrl: AbortController | null = null;
-    let timer: ReturnType<typeof setInterval> | null = null;
-
-    const load = async () => {
-      ctrl?.abort();
-      const c = new AbortController();
-      ctrl = c;
+    const c = new AbortController();
+    (async () => {
       try {
-        const res = await fetch("/.netlify/functions/lastfm", { signal: c.signal });
+        const res = await fetch("/.netlify/functions/spotify", { signal: c.signal });
         if (!res.ok) throw new Error(String(res.status));
         const json = await res.json();
-        if (alive && json?.title) {
+        if (json?.title) {
           setData(json);
           setState("ok");
-        } else if (alive) setState("error");
+        } else setState("error");
       } catch (e) {
         if (e instanceof DOMException && e.name === "AbortError") return;
-        if (alive) setState("error");
+        setState("error");
       }
-    };
-    const startPolling = () => {
-      if (timer) clearInterval(timer);
-      timer = setInterval(load, 60000);
-    };
-    const onVis = () => {
-      if (document.hidden) {
-        if (timer) clearInterval(timer);
-        timer = null;
-      } else {
-        load();
-        startPolling();
-      }
-    };
-    if (!document.hidden) {
-      load();
-      startPolling();
-    }
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      alive = false;
-      ctrl?.abort();
-      if (timer) clearInterval(timer);
-      document.removeEventListener("visibilitychange", onVis);
-    };
+    })();
+    return () => c.abort();
   }, []);
-
-  const label = data?.isPlaying ? "Playing now" : "Last played";
 
   if (state !== "ok" || !data) {
     return (
       <div className="flex flex-col justify-between gap-8 bg-ink px-6 py-7">
         <Brand />
         <span className="text-[1.05rem] text-bone/60">
-          {state === "loading" ? "Checking what I'm listening to…" : "Nothing playing right now."}
+          {state === "loading" ? "Picking a song…" : "Couldn't load a song right now."}
         </span>
       </div>
     );
@@ -98,7 +66,7 @@ const NowPlaying = () => {
           <img
             src={data.albumImageUrl}
             alt=""
-            className={`h-20 w-20 shrink-0 animate-[spin_9s_linear_infinite] rounded-full object-cover ${data.isPlaying ? "" : "opacity-80"} motion-reduce:animate-none`}
+            className={`h-20 w-20 shrink-0 animate-[spin_9s_linear_infinite] rounded-full object-cover motion-reduce:animate-none`}
           />
         ) : (
           <span
@@ -111,8 +79,7 @@ const NowPlaying = () => {
             {data.title}
           </span>
           <span className="mt-1 flex items-center gap-2 truncate text-[0.92rem] text-bone/60">
-            {data.isPlaying && <span className="h-2 w-2 shrink-0 rounded-full bg-[#1ed760]" aria-hidden="true" />}
-            {data.artist} · {label}
+            {data.artist} · On repeat
           </span>
         </span>
       </span>
