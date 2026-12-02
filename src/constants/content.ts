@@ -298,3 +298,10 @@ export const RENDERS = [
   { title: "Fireball", file: "fireball.mp4", still: "/img/still-fireball.webp" },
   { title: "Donuts", file: "donut.mp4", still: "/img/still-donut.webp" },
 ];
+
+export const RENDERS_COPY = {
+  intro:
+    "Modelling, simulation and lighting in Blender. Two national wins at Render Riot came out of this habit. Hover a frame to stop the spiral and play it, click to watch full size.",
+  hint: "Scroll on the spiral to see all",
+  touchHint: "Swipe the spiral to see all",
+};

@@ -25,6 +25,7 @@ export default defineConfig(({ mode }) => ({
           // Vendor animation libs — loaded async, not on initial paint
           "vendor-gsap": ["gsap", "@gsap/react"],
           "vendor-lenis": ["lenis"],
+          "vendor-three": ["three"],
           // Radix UI primitives
           "vendor-radix": ["@radix-ui/react-dialog"],
         },
