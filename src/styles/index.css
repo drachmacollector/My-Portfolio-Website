@@ -233,3 +233,41 @@
     opacity: 1;
   }
 }
+
+/* Spinning vinyl: album art as the disc, grooves + sheen on top, spindle hole in the middle. */
+.vinyl {
+  position: relative;
+  display: block;
+  border-radius: 9999px;
+  background: #111;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 30px rgb(0 0 0 / 0.5);
+  animation: vinyl-spin 6s linear infinite;
+}
+.vinyl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    conic-gradient(from 0deg, transparent 0 20%, rgb(255 255 255 / 0.18) 25%, transparent 30% 70%, rgb(255 255 255 / 0.18) 75%, transparent 80%),
+    repeating-radial-gradient(circle, rgb(0 0 0 / 0.28) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+.vinyl::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11%;
+  height: 11%;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: #0a0a0a;
+  box-shadow: 0 0 0 3px rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.15);
+}
+@keyframes vinyl-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vinyl { animation: none; }
+}

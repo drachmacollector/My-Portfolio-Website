@@ -49,7 +49,7 @@ const Monkeytype = () => {
       </span>
       <span>
         <span className="flex items-baseline gap-3">
-          <span className="display tabular text-[clamp(3.6rem,7vw,5.6rem)] leading-none transition-colors duration-300 group-hover:text-[#e2b714]">
+          <span className="cursor-target display tabular text-[clamp(3.6rem,7vw,5.6rem)] leading-none transition-colors duration-300 group-hover:text-[#e2b714]">
             {best.wpm}
           </span>
           <span className="label text-bone/60">wpm</span>
