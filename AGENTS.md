@@ -4,7 +4,7 @@ Personal portfolio for Nakul Bhadade: a single-page, chaptered, dark site built 
 
 - Live: https://nakul-web.netlify.app
 - Repo: https://github.com/drachmacollector/My-Portfolio-Website
-- Design system: [DESIGN.md](DESIGN.md) (colors, type, components). Audience and positioning: [PRODUCT.md](PRODUCT.md). Read both before changing anything visual or any copy.
+- Design system: [DESIGN.md](DESIGN.md) (colors, type, components). Project overview and notes: [README.md](README.md). Read both before changing anything visual or any copy.
 
 > This is **Vite**, not Next.js. Never add `"use client"`.
 

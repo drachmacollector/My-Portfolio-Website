@@ -27,6 +27,5 @@ dist-ssr
 .netlify
 .playwright-mcp/
 
-# impeccable working files
-.impeccable/questions/
-.impeccable/mocks/
+# impeccable design-tool state (regenerable)
+.impeccable/
